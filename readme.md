@@ -1,56 +1,98 @@
-# Desafio Rocketseat: Calculadoras
+# 🚀 Desafio Rocketseat: Calculadoras  
 
-Este projeto contém uma API Flask com quatro diferentes calculadoras, cada uma com sua própria lógica de negócio. A estrutura do projeto é organizada em torno do padrão de design Factory para a criação de instâncias de cada calculadora.
+Este projeto implementa uma **API Flask** com quatro calculadoras independentes, cada uma com sua própria lógica de negócio.  
+A arquitetura segue o padrão **Factory**, responsável pela criação das instâncias das calculadoras.  
 
-A pasta `src/calculators` contém a lógica de cada calculadora, enquanto a pasta `src/main/factories` utiliza o padrão Factory para instanciar as calculadoras e a pasta `src/main/routes` define as rotas da API. Os testes para cada calculadora estão localizados em `tests/`.
+## 📂 Estrutura do Projeto  
 
-## Descrição das Calculadoras
+- `src/calculators/` → Implementação da lógica de cada calculadora.  
+- `src/main/factories/` → Fábricas responsáveis por instanciar as calculadoras.  
+- `src/main/routes/` → Definição das rotas da API.  
+- `tests/` → Testes automatizados de cada calculadora.  
 
-O projeto possui quatro calculadoras, cada uma acessível através de um endpoint POST:
+---
 
-### Calculadora 1: `/calculator/1`
+## 🧮 Calculadoras Disponíveis  
 
-Esta calculadora processa um único número, dividindo-o em três partes iguais. A lógica de cálculo é a seguinte:
+Cada calculadora é acessível via um **endpoint POST** em:  
+👉 `http://127.0.0.1:3000/calculator/{id}`  
 
-* **Primeira parte**: dividida por 4, o resultado é somado a 7, elevado ao quadrado e, por fim, multiplicado por 0.257.
-* **Segunda parte**: elevada à potência de 2.121, dividida por 5 e somada a 1.
-* **Terceira parte**: permanece com seu valor original.
-O resultado final é a soma desses três valores.
+### 🔹 Calculadora 1 → `/calculator/1`  
 
-### Calculadora 2: `/calculator/2`
+Recebe um único número e o divide em três partes iguais:  
 
-Esta calculadora recebe múltiplos números (N números). Cada número é multiplicado por 11 e elevado à potência de 0.95. O resultado final é o inverso do desvio padrão desses resultados (1/resultado). A biblioteca `Numpy` é utilizada para calcular o desvio padrão.
+- **Parte 1**: `(parte ÷ 4 + 7)² × 0.257`  
+- **Parte 2**: `(parte ^ 2.121 ÷ 5) + 1`  
+- **Parte 3**: valor original da parte.  
 
-### Calculadora 3: `/calculator/3`
+➡️ O resultado final é a **soma das três partes**.  
 
-Esta calculadora recebe N números como entrada. A variância de todos os números é calculada usando o método `var` da biblioteca `Numpy`. Se a variância for menor que a multiplicação de todos os números, uma mensagem de sucesso é apresentada. Caso contrário, uma mensagem de falha é retornada.
+---
 
-### Calculadora 4: `/calculator/4`
+### 🔹 Calculadora 2 → `/calculator/2`  
 
-Esta calculadora retorna a média de uma lista de números fornecida.
+- Entrada: **N números**.  
+- Operações: cada número é multiplicado por 11 e elevado a `0.95`.  
+- Resultado: **inverso do desvio padrão** desses valores.  
 
-## Dependências
+📌 Usa `NumPy` para o cálculo do desvio padrão.  
 
-As dependências do projeto estão listadas no arquivo `requirements.txt`:
+---
 
-* `Flask`: Utilizado para criar a API.
-* `pytest`: Utilizado para o framework de testes.
-* `numpy`: Utilizado para cálculos matemáticos, como variância e desvio padrão.
+### 🔹 Calculadora 3 → `/calculator/3`  
 
-Para instalar as dependências, execute o seguinte comando:
+- Entrada: **N números**.  
+- Operações: calcula a **variância** com `numpy.var`.  
+- Resultado:  
+  - ✅ **Sucesso** → se `variância < produto dos números`.  
+  - ❌ **Falha** → caso contrário.  
+
+---
+
+### 🔹 Calculadora 4 → `/calculator/4`  
+
+- Entrada: **N números**.  
+- Resultado: **média aritmética** da lista.  
+
+---
+
+## ⚙️ Instalação  
+
+Clone o repositório e instale as dependências:  
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Para rodar o projeto, na raiz do projeto execute o seguinte comando:
+## ▶️ Executando o projeto
+
+Na raiz do projeto:
 
 ```bash
-python3 run.py 
+python3 run.py
 ```
 
-Para rodar os testes, na pasta tests execute o seguinte comando:
+As rotas ficarão disponíveis em:
+👉 <http://127.0.0.1:3000/>
+
+## 🧪 Executando os testes
+
+Dentro da pasta ``tests``:
 
 ```bash
 pytest -s -v
 ```
+
+## 📦 Dependências
+
+``Flask`` → criação da API.
+
+``pytest`` → execução de testes.
+
+``NumPy`` → cálculos matemáticos.
+
+## 📌 Observações
+
+O projeto segue uma arquitetura modular e escalável.
+
+Novas calculadoras podem ser adicionadas facilmente seguindo o padrão Factory.
